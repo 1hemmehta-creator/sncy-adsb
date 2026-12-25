@@ -84,7 +84,11 @@ class Segmenter:
     def feed(self, ts, lat, lon, alt, gs, cs):
         if lat is None or lon is None or alt is None:
             return
-        ground = alt == 'ground' or (isinstance(alt, (int, float)) and gs is not None and gs < 50)
+        # 'ground' at over 250 kt is a bad air/ground bit mid-flight, not a landing
+        ground = (alt == 'ground' and not (gs is not None and gs > 250)) or \
+                 (isinstance(alt, (int, float)) and gs is not None and gs < 50)
+        if alt == 'ground' and not ground:
+            return
         c = self.cur
         if c is not None:
             gap = ts - c['t1']
