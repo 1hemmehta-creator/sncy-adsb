@@ -4,22 +4,11 @@ date_utc,dep_time_utc,arr_time_utc,callsign,origin_icao,origin_iata,dest_icao,de
 2023-03-01,2023-03-01 00:00:11,2023-03-01 00:48:52,SCX366,,,KMSP,MSP,N830SY,ab5a01,737-83N,149,,,v2023.03.01-planes-readsb-test-0,start nearest=FMS 8km 34000ft,airborne_at_range_start
 2023-03-01,2023-03-01 00:00:12,2023-03-01 00:45:29,SCX348,,,KMSP,MSP,N833SY,ab6526,737-8KN,191,,,v2023.03.01-planes-readsb-test-0,start nearest=MPZ 28km 34000ft,airborne_at_range_start
 2023-03-01,2023-03-01 00:00:13,2023-03-01 00:43:34,SCX426,,,KMSP,MSP,N801SY,aae73b,737-8Q8,189,,,v2023.03.01-planes-readsb-test-0,start nearest=VTN 86km 37025ft,airborne_at_range_start
-2023-03-02,2023-03-02 00:13:53,2023-03-02 00:18:15,SCX386,KMSP,MSP,KMSP,MSP,N834SY,ab68dd,737-8KN,191,0,no,v2023.03.02-planes-readsb-test-0,,same_origin_dest
 2023-03-02,2023-03-02 17:39:17,2023-03-02 17:39:17,,KPIE,PIE,KPIE,PIE,N843SY,ab8ca5,737-82R,149,0,no,v2023.03.02-planes-readsb-test-0,,blank_callsign
-2023-03-03,2023-03-03 17:37:10,2023-03-03 17:39:57,SCX1609,,,KDEN,DEN,N845SY,ab9413,737-82R,149,,,v2023.03.03-planes-readsb-test-1,start nearest=BFK 21km 9575ft,under_3_min
 2023-03-03,2023-03-03 19:18:09,2023-03-03 19:19:37,SCX8144,KMEM,MEM,KMEM,MEM,N844SY,ab905c,737-8K5,149,0,no,v2023.03.03-planes-readsb-test-1,,under_3_min
-2023-03-03,2023-03-03 23:22:48,2023-03-03 23:24:18,SCX540,KMSP,MSP,KMSP,MSP,N841SY,ab8537,737-8JP,191,0,no,v2023.03.03-planes-readsb-test-1,,under_3_min
-2023-03-04,2023-03-04 00:41:13,2023-03-04 00:41:36,,KDEN,DEN,KDEN,DEN,N836SY,ab704b,737-8KN,191,0,no,v2023.03.04-planes-readsb-staging-0,,blank_callsign
 2023-03-05,2023-03-05 19:53:01,2023-03-05 19:54:39,SCX8293,,,,,N829SY,ab53f1,737-8F2,149,,,v2023.03.05-planes-readsb-staging-0,start nearest=VLA 41km 21000ft; end nearest=OLY 43km 19725ft,under_3_min
-2023-03-06,2023-03-06 02:22:15,2023-03-06 02:24:46,SCX657,KDEN,DEN,KDEN,DEN,N805SY,aaf617,737-8Q8,189,0,no,v2023.03.06-planes-readsb-staging-0,,under_3_min
-2023-03-06,2023-03-06 06:17:59,2023-03-06 06:19:43,SCX104,KMSP,MSP,KMSP,MSP,N814SY,ab19df,737-8BK,149,0,no,v2023.03.06-planes-readsb-staging-0,,under_3_min
 2023-03-06,2023-03-06 16:54:15,2023-03-06 16:56:33,SCX8161,KCLE,CLE,,,N844SY,ab905c,737-8K5,149,,,v2023.03.06-planes-readsb-staging-0,end nearest=CLE 18km 4875ft,under_3_min
-2023-03-06,2023-03-06 20:52:09,2023-03-06 20:55:59,SCX687,KRST,RST,KRST,RST,N837SY,ab7402,737-8KN,191,0,no,v2023.03.06-planes-readsb-staging-0,,same_origin_dest
 2023-03-08,2023-03-08 15:05:30,2023-03-08 16:01:48,,,,,,N837SY,ab7402,737-8KN,191,,,v2023.03.08-planes-readsb-test-1,start nearest=LAR 64km 38000ft; end nearest=RIF 22km 38000ft,blank_callsign
 2023-03-08,2023-03-08 23:59:32,2023-03-08 23:59:54,SCX8203,,,,,N844SY,ab905c,737-8K5,149,,,v2023.03.08-planes-readsb-test-1,start nearest=FFO 6km 8950ft; end nearest=FFO 3km 10125ft,under_3_min
-2023-03-10,2023-03-10 20:25:11,2023-03-10 20:25:26,SCX345,KMSP,MSP,KMSP,MSP,N841SY,ab8537,737-8JP,191,0,no,v2023.03.10-planes-readsb-test-0,,under_3_min
-2023-03-10,2023-03-10 21:12:26,2023-03-10 21:13:55,SCX106,KMSP,MSP,KMSP,MSP,N835SY,ab6c94,737-8KN,191,0,no,v2023.03.10-planes-readsb-test-0,,under_3_min
-2023-03-11,2023-03-11 01:00:19,2023-03-11 01:01:33,,KDEN,DEN,KDEN,DEN,N820SY,ab3282,737-8FH,149,0,no,v2023.03.11-planes-readsb-prod-0,,blank_callsign
-2023-03-11,2023-03-11 02:19:40,2023-03-11 02:19:40,,KDEN,DEN,KDEN,DEN,N820SY,ab3282,737-8FH,149,0,no,v2023.03.11-planes-readsb-prod-0,,blank_callsign
-2023-03-13,2023-03-13 01:27:14,2023-03-13 01:30:27,SCX657,KDEN,DEN,KDEN,DEN,N831SY,ab5db8,737-83N,149,0,no,v2023.03.13-planes-readsb-prod-0,,same_origin_dest
-2023-03-13,2023-03-13 02:53:20,2023-03-13 02:55:22,SCX658,KDEN,DEN,,,N831SY,ab5db8,737-83N,149,,,v2023.03.13-planes-readsb-prod-0,end nearest=DEN 21km 9650ft,under_3_min
+2023-03-12,2023-03-12 04:37:53,2023-03-12 12:25:57,SCX426,KMSP,MSP,KMSP,MSP,N836SY,ab704b,737-8KN,191,0,no,v2023.03.12-planes-readsb-prod-1,,same_origin_dest
+2023-03-13,2023-03-13 02:50:05,2023-03-13 10:41:17,SCX429,KMSP,MSP,KMSP,MSP,N804SY,aaf260,737-8Q8,189,0,no,v2023.03.13-planes-readsb-prod-0,,same_origin_dest
