@@ -77,7 +77,15 @@ days.sort(key=lambda r: r['day'])
 with open(os.path.join(H, 'data', 'run_log.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, ['day', 'tag', 'status', 'bytes', 'secs', 'tails_seen']); w.writeheader(); w.writerows(days)
 read = [r for r in days if r['status'] == 'read']
-summ = {'days_read': len(read), 'days_missing': [r['day'] for r in days if r['status'] == 'no_release'],
+seen = {r['day'] for r in days}
+not_scanned = []
+if len(sys.argv) > 3:
+    d0 = datetime.date.fromisoformat(sys.argv[2]); d1 = datetime.date.fromisoformat(sys.argv[3])
+    while d0 <= d1:
+        if d0.isoformat() not in seen:
+            not_scanned.append(d0.isoformat())
+        d0 += datetime.timedelta(days=1)
+summ = {'days_not_scanned': not_scanned, 'days_read': len(read), 'days_missing': [r['day'] for r in days if r['status'] == 'no_release'],
         'legs_raw': len(legs), 'overlap_dups_dropped': dups, 'flights': sum(len(v) for v in bymonth.values()),
         'unresolved': len(unres), 'unresolved_by_reason': dict(collections.Counter(r['reason'] for r in unres)),
         'gap_flagged_flights': sum(1 for v in bymonth.values() for r in v if r['gap_flag']),

@@ -44,7 +44,7 @@ def read_day(day):
     if not ent:
         return None, 0
     tag, parts = ent['tag'], ent['parts']
-    base = os.environ.get('ADSB_BASE') or 'https://github.com/adsblol/globe_history_%s/releases/download/%s/' % (tag[1:5], tag)
+    base = os.environ.get('ADSB_BASE') or 'https://github.com/adsblol/%s/releases/download/%s/' % (ent.get('repo') or 'globe_history_' + tag[1:5], tag)
     for attempt in range(3):
         cat = Cat([base + p for p, _ in parts])
         got = {}

@@ -10,7 +10,7 @@ if os.environ.get('GITHUB_TOKEN'):
     s.headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
 tagre = re.compile(r'^v(\d{4})\.(\d\d)\.(\d\d)-planes-readsb-(prod|staging|test)-(\d+)')
 cands = {}
-for yr in range(start.year, end.year + 1):
+for yr in range(start.year, end.year + 2):
     page = 1
     while True:
         time.sleep(1.0)
@@ -27,7 +27,7 @@ for yr in range(start.year, end.year + 1):
             if not parts:
                 continue
             day = '%s-%s-%s' % m.group(1, 2, 3)
-            cands.setdefault(day, []).append({'tag': rel['tag_name'], 'kind': m.group(4), 'parts': parts,
+            cands.setdefault(day, []).append({'tag': rel['tag_name'], 'kind': m.group(4), 'parts': parts, 'repo': 'globe_history_%d' % yr,
                                               'size': sum(p[1] for p in parts)})
         if len(js) < 100:
             break
@@ -47,7 +47,7 @@ while d <= end + datetime.timedelta(days=1):
     elif stag:
         pick = stag[0]
     if pick:
-        days[d.isoformat()] = {'tag': pick['tag'], 'parts': pick['parts'], 'size': pick['size'],
+        days[d.isoformat()] = {'tag': pick['tag'], 'repo': pick['repo'], 'parts': pick['parts'], 'size': pick['size'],
                                'alts': [x['tag'] + ':%d' % x['size'] for x in c if x is not pick]}
     d += datetime.timedelta(days=1)
 
@@ -56,8 +56,11 @@ chunks = []
 for i in range(nch):
     a = start + datetime.timedelta(days=ndays * i // nch)
     b = start + datetime.timedelta(days=ndays * (i + 1) // nch - 1)
-    if b >= a:
+    if b >= a and not os.environ.get('RANGES'):
         chunks.append({'id': '%02d' % i, 'start': a.isoformat(), 'end': b.isoformat()})
+for i, rg in enumerate(x for x in os.environ.get('RANGES', '').split(',') if x):
+    a, b = rg.split(':')
+    chunks.append({'id': 'r%02d' % i, 'start': a, 'end': b})
 json.dump({'start': start.isoformat(), 'end': end.isoformat(), 'days': days, 'chunks': chunks}, open('plan.json', 'w'), indent=0)
 print('days with release', sum(1 for k in days if k <= end.isoformat()), 'of', ndays, 'chunks', len(chunks))
 if os.environ.get('GITHUB_OUTPUT'):
