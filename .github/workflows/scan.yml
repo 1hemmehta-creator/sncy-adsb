@@ -6,6 +6,8 @@ on:
       end: {description: 'last takeoff date YYYY-MM-DD', required: true, default: '2024-07-21'}
       chunks: {description: 'number of chunks', required: true, default: '1'}
       ranges: {description: 'optional explicit chunks a:b,c:d (replaces the split)', required: false, default: ''}
+      commit: {description: 'commit merged data to main (yes/no)', required: false, default: 'yes'}
+      skip: {description: 'range-skip acas+heatmap (yes/no)', required: false, default: 'no'}
       tails: {description: 'tail list in ref/ (tails.csv or tails_wide.csv)', required: false, default: 'tails.csv'}
       prior_run: {description: 'optional run id whose chunk artifacts are merged too', required: false, default: ''}
 permissions:
@@ -43,7 +45,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plan}
       - run: python -u scan.py plan.json ${{ matrix.start }} ${{ matrix.end }} out
-        env: {TAILS: '${{ inputs.tails }}'}
+        env: {TAILS: '${{ inputs.tails }}', SKIP: '${{ inputs.skip }}'}
       - uses: actions/upload-artifact@v4
         with: {name: 'chunk-${{ matrix.id }}', path: out/}
   merge:
@@ -63,10 +65,18 @@ jobs:
         with: {pattern: 'chunk-*', path: art}
       - run: python -u merge.py art ${{ inputs.start }} ${{ inputs.end }}
         env: {TAILS: '${{ inputs.tails }}'}
-      - run: |
+      - if: ${{ inputs.commit != 'no' }}
+        run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          git add data
-          git commit -m "data: ${{ inputs.start }} to ${{ inputs.end }} (run ${{ github.run_id }})" || echo nothing to commit
-          git pull --rebase
-          git push
+          cp -r data "$RUNNER_TEMP/data_out"
+          for i in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            rm -rf data && cp -r "$RUNNER_TEMP/data_out" data
+            git add -A data
+            git commit -q -m "data: ${{ inputs.start }} to ${{ inputs.end }} (run ${{ github.run_id }})" || { echo nothing to commit; exit 0; }
+            git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          exit 1

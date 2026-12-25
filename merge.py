@@ -81,7 +81,7 @@ with open(os.path.join(H, 'data', 'unresolved.csv'), 'w', newline='', encoding='
     w = csv.DictWriter(f, COLS + ['reason', 'fleet']); w.writeheader(); w.writerows(sorted(unres, key=lambda r: r['dep_time_utc']))
 days.sort(key=lambda r: r['day'])
 with open(os.path.join(H, 'data', 'run_log.csv'), 'w', newline='', encoding='utf-8') as f:
-    w = csv.DictWriter(f, ['day', 'tag', 'status', 'bytes', 'secs', 'tails_seen']); w.writeheader(); w.writerows(days)
+    w = csv.DictWriter(f, ['day', 'tag', 'status', 'bytes', 'secs', 'tails_seen', 'skip', 'probes'], extrasaction='ignore'); w.writeheader(); w.writerows(days)
 read = [r for r in days if r['status'] == 'read']
 seen = {r['day'] for r in days}
 not_scanned = []
