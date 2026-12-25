@@ -50,6 +50,22 @@ class Airports:
         return None, None
 
 
+def match_air(aps, lat, lon, alt):
+    """Airborne endpoint with no ground point. Only below MIDAIR_AGL above the field. On-field (<3 km) any IATA;
+    else large/medium scheduled within 10 km + 5 km per 1000 ft above field (a 3-degree approach/climb path, max 30 km);
+    else any IATA within 10 km."""
+    c = [(d, a) for d, a in aps.near(lat, lon) if alt - a[6] <= MIDAIR_AGL]
+    if c and c[0][0] <= 3:
+        return c[0][1]
+    for d, a in c:
+        if a[2] in 'LM' and a[3] and d <= 10 + 5 * max(0.0, alt - a[6]) / 1000:
+            return a
+    for d, a in c:
+        if d <= 10:
+            return a
+    return None
+
+
 class Segmenter:
     """Feed one aircraft's points in time order (across days); collects legs."""
     def __init__(self):
@@ -126,10 +142,8 @@ def leg_row(leg, icao, aps):
             ap, dist = aps.match(g[1], g[2])
             ok = ap is not None
         else:
-            ap, dist = aps.match(la, lo)
-            ok = ap is not None and (alt - ap[6]) <= MIDAIR_AGL
-            if not ok:
-                ap = None
+            ap = match_air(aps, la, lo, alt)
+            ok = ap is not None
         if not ok:
             nb = [x for x in aps.near(la, lo) if x[0] <= 100]
             flags.append('%s nearest=%s %dkm %dft' % (side, nb[0][1][0], round(nb[0][0]), alt) if nb else '%s nearest=none %dft' % (side, alt))

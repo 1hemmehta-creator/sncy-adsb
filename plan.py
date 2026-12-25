@@ -8,7 +8,7 @@ s = requests.Session()
 s.headers.update({'Accept': 'application/vnd.github+json', 'User-Agent': 'sncy-adsb-actions'})
 if os.environ.get('GITHUB_TOKEN'):
     s.headers['Authorization'] = 'Bearer ' + os.environ['GITHUB_TOKEN']
-tagre = re.compile(r'^v(\d{4})\.(\d\d)\.(\d\d)-planes-readsb-(prod|staging)-(\d+)')
+tagre = re.compile(r'^v(\d{4})\.(\d\d)\.(\d\d)-planes-readsb-(prod|staging|test)-(\d+)')
 cands = {}
 for yr in range(start.year, end.year + 1):
     page = 1
@@ -23,7 +23,7 @@ for yr in range(start.year, end.year + 1):
             m = tagre.match(rel['tag_name'])
             if not m:
                 continue
-            parts = sorted((a['name'], a['size']) for a in rel.get('assets', []) if re.search(r'\.tar\.a[a-z]$', a['name']))
+            parts = sorted((a['name'], a['size']) for a in rel.get('assets', []) if re.search(r'\.tar(\.a[a-z])?$', a['name']))
             if not parts:
                 continue
             day = '%s-%s-%s' % m.group(1, 2, 3)
@@ -38,7 +38,7 @@ d = start
 while d <= end + datetime.timedelta(days=1):
     c = cands.get(d.isoformat(), [])
     prod = sorted([x for x in c if x['kind'] == 'prod'], key=lambda x: -x['size'])
-    stag = sorted([x for x in c if x['kind'] == 'staging'], key=lambda x: -x['size'])
+    stag = sorted([x for x in c if x['kind'] != 'prod'], key=lambda x: -x['size'])  # staging, then test, by size
     pick = None
     if prod and stag and prod[0]['size'] < 0.7 * stag[0]['size']:
         pick = stag[0]          # prod is a partial day, staging is fuller
