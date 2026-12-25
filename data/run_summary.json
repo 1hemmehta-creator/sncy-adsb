@@ -1,19 +1,20 @@
 {
  "days_read": 7,
  "days_missing": [],
- "legs_raw": 928,
+ "legs_raw": 945,
  "overlap_dups_dropped": 11,
- "flights": 893,
- "unresolved": 24,
+ "flights": 905,
+ "unresolved": 29,
  "unresolved_by_reason": {
-  "same_origin_dest": 15,
+  "airborne_at_range_start": 19,
   "blank_callsign": 7,
+  "same_origin_dest": 1,
   "under_3_min": 2
  },
- "gap_flagged_flights": 138,
- "mean_secs_per_day": 36.9,
+ "gap_flagged_flights": 151,
+ "mean_secs_per_day": 20.1,
  "mean_gb_per_day": 2.41,
  "flights_by_month": {
-  "2024-07": 893
+  "2024-07": 905
  }
 }

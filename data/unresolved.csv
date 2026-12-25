@@ -1,25 +1,30 @@
 date_utc,dep_time_utc,arr_time_utc,callsign,origin_icao,origin_iata,dest_icao,dest_iata,tail,icao24,faa_model,max_seats,distance_miles,t100_sched_route_month,source,gap_flag,reason
+2024-07-15,2024-07-15 00:00:00,2024-07-15 00:27:59,SCX1953,,,KCOS,COS,N804SY,aaf260,737-8Q8,189,,,v2024.07.15-planes-readsb-prod-0,start nearest=GLD 5km 35350ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:00,2024-07-15 01:26:20,SCX228,,,KMSP,MSP,N831SY,ab5db8,737-83N,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=IND 19km 29000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:01,2024-07-15 00:14:09,SCX285,,,KSEA,SEA,N813SY,ab1628,737-8Q8,189,,,v2024.07.15-planes-readsb-prod-0,start nearest=ESW 68km 16875ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:03,2024-07-15 01:56:52,SCX389,,,KRSW,RSW,N808SY,ab013c,737-8BK,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=OLY 42km 37000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:03,2024-07-15 00:49:42,SCX261,,,KORD,ORD,N815SY,ab1d96,737-8BK,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=RRL 25km 31000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:04,2024-07-15 02:10:15,SCX1836,,,KMSP,MSP,N840SY,ab8180,737-800,175,,,v2024.07.15-planes-readsb-prod-0,start nearest=JCY 44km 23325ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:08,2024-07-15 03:43:01,SCX473,,,PANC,ANC,N820SY,ab3282,737-8FH,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=YXE 72km 36000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:08,2024-07-15 01:21:45,SCX209,,,,,N838SY,ab77b9,737-86N,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=LOT 21km 36975ft; end nearest=FLO 44km 8050ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:09,2024-07-15 00:33:53,SCX635,,,KBNA,BNA,N842SY,ab88ee,737-8K5,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=SAR 30km 35000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:11,2024-07-15 00:17:22,SCX1058,,,KMSP,MSP,N801SY,aae73b,737-8Q8,189,,,v2024.07.15-planes-readsb-prod-0,start nearest=RNH 18km 10025ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:11,2024-07-15 00:46:39,SCX216,,,KMSP,MSP,N846SY,ab97ca,737-8JP,191,,,v2024.07.15-planes-readsb-prod-0,start nearest=FFL 18km 38000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:12,2024-07-15 01:58:41,SCX1814,,,KMSP,MSP,N805SY,aaf617,737-8Q8,189,,,v2024.07.15-planes-readsb-prod-0,start nearest=BHM 67km 38000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:12,2024-07-15 00:52:03,SCX8108,,,KMKE,MKE,N809SY,ab04f3,737-8Q8,189,,,v2024.07.15-planes-readsb-prod-0,start nearest=MVN 22km 37000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:13,2024-07-15 00:22:31,SCX295,,,KPDX,PDX,N819SY,ab2c72,737-86N,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=HES 58km 35350ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:13,2024-07-15 00:31:56,SCX1914,,,KMSP,MSP,N834SY,ab68dd,737-8KN,191,,,v2024.07.15-planes-readsb-prod-0,start nearest=STE 14km 32025ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:13,2024-07-15 00:39:59,SCX425,,,KLAX,LAX,N845SY,ab9413,737-82R,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=BLD 40km 38000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:16,2024-07-15 00:47:50,SCX1908,,,KMSP,MSP,N822SY,ab39f0,737-8BK,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=MTW 48km 36000ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:19,2024-07-15 00:51:10,SCX920,,,KMSP,MSP,N826SY,ab48cc,737-8F2,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=UGN 39km 36025ft,airborne_at_range_start
+2024-07-15,2024-07-15 00:00:33,2024-07-15 01:04:03,SCX516,,,KDFW,DFW,N844SY,ab905c,737-8K5,149,,,v2024.07.15-planes-readsb-prod-0,start nearest=none 36000ft,airborne_at_range_start
 2024-07-15,2024-07-15 00:33:37,2024-07-15 00:33:37,,KMSP,MSP,KMSP,MSP,N824SY,ab415e,737-800,175,0,no,v2024.07.15-planes-readsb-prod-0,,blank_callsign
-2024-07-15,2024-07-15 13:16:55,2024-07-15 19:30:58,SCX489,KMSP,MSP,KMSP,MSP,N845SY,ab9413,737-82R,149,0,no,v2024.07.15-planes-readsb-prod-0,,same_origin_dest
-2024-07-15,2024-07-15 14:03:34,2024-07-15 20:45:29,SCX1822,KMSP,MSP,KMSP,MSP,N801SY,aae73b,737-8Q8,189,0,no,v2024.07.15-planes-readsb-prod-0,,same_origin_dest
-2024-07-15,2024-07-15 20:51:05,2024-07-16 00:29:17,SCX1880,KMSP,MSP,KMSP,MSP,N820SY,ab3282,737-8FH,149,0,no,v2024.07.15-planes-readsb-prod-0,,same_origin_dest
 2024-07-16,2024-07-16 00:21:00,2024-07-16 00:21:00,SCX425,KLAX,LAX,KLAX,LAX,N843SY,ab8ca5,737-82R,149,0,no,v2024.07.16-planes-readsb-prod-0,,under_3_min
 2024-07-16,2024-07-16 02:13:42,2024-07-16 02:13:42,,KMSP,MSP,KMSP,MSP,N842SY,ab88ee,737-8K5,149,0,no,v2024.07.16-planes-readsb-prod-0,,blank_callsign
 2024-07-16,2024-07-16 18:15:31,2024-07-16 18:15:35,,KMSP,MSP,KMSP,MSP,N846SY,ab97ca,737-8JP,191,0,no,v2024.07.16-planes-readsb-prod-0,,blank_callsign
-2024-07-17,2024-07-17 12:46:31,2024-07-17 19:01:23,SCX489,KMSP,MSP,KMSP,MSP,N830SY,ab5a01,737-83N,149,0,no,v2024.07.17-planes-readsb-prod-0,,same_origin_dest
-2024-07-17,2024-07-17 13:16:34,2024-07-17 18:49:39,SCX304,KMSP,MSP,KMSP,MSP,N849SY,aba2ef,737-8JP,191,0,no,v2024.07.17-planes-readsb-prod-0,,same_origin_dest
-2024-07-17,2024-07-17 13:42:42,2024-07-17 19:27:46,SCX1916,KMSP,MSP,KMSP,MSP,N838SY,ab77b9,737-86N,149,0,no,v2024.07.17-planes-readsb-prod-0,,same_origin_dest
-2024-07-18,2024-07-18 12:01:40,2024-07-18 17:39:17,SCX1046,KMSP,MSP,KMSP,MSP,N845SY,ab9413,737-82R,149,0,no,v2024.07.18-planes-readsb-prod-0,,same_origin_dest
-2024-07-18,2024-07-18 14:33:38,2024-07-18 20:02:37,SCX304,KMSP,MSP,KMSP,MSP,N833SY,ab6526,737-8KN,191,0,no,v2024.07.18-planes-readsb-prod-0,,same_origin_dest
 2024-07-18,2024-07-18 15:42:42,2024-07-18 15:42:42,,KBOS,BOS,KBOS,BOS,N834SY,ab68dd,737-8KN,191,0,no,v2024.07.18-planes-readsb-prod-0,,blank_callsign
 2024-07-18,2024-07-18 19:55:57,2024-07-18 20:54:38,SCX633,KMSP,MSP,KMSP,MSP,N834SY,ab68dd,737-8KN,191,0,no,v2024.07.18-planes-readsb-prod-0,,same_origin_dest
 2024-07-19,2024-07-19 11:58:17,2024-07-19 11:58:17,,KMSP,MSP,KMSP,MSP,N840SY,ab8180,737-800,175,0,no,v2024.07.19-planes-readsb-prod-0,,blank_callsign
 2024-07-20,2024-07-20 12:16:23,2024-07-20 12:16:23,,KMSP,MSP,KMSP,MSP,N851SY,abacb6,737-8K5,149,0,no,v2024.07.20-planes-readsb-prod-0,,blank_callsign
-2024-07-20,2024-07-20 12:28:55,2024-07-20 18:44:03,SCX490,KMSP,MSP,KMSP,MSP,N815SY,ab1d96,737-8BK,149,0,no,v2024.07.20-planes-readsb-prod-0,,same_origin_dest
-2024-07-20,2024-07-20 12:44:11,2024-07-20 18:07:02,SCX304,KMSP,MSP,KMSP,MSP,N823SY,ab3da7,737-800,175,0,no,v2024.07.20-planes-readsb-prod-0,,same_origin_dest
-2024-07-20,2024-07-20 13:41:23,2024-07-20 19:45:00,SCX1916,KMSP,MSP,KMSP,MSP,N833SY,ab6526,737-8KN,191,0,no,v2024.07.20-planes-readsb-prod-0,,same_origin_dest
 2024-07-20,2024-07-20 13:46:22,2024-07-20 13:46:22,SCX101,KMSP,MSP,KMSP,MSP,N847SY,ab9b81,737-8JP,191,0,no,v2024.07.20-planes-readsb-prod-0,,under_3_min
-2024-07-20,2024-07-20 16:14:35,2024-07-20 21:09:06,SCX557,MMUN,CUN,MMUN,CUN,N849SY,aba2ef,737-8JP,191,0,no,v2024.07.20-planes-readsb-prod-0,,same_origin_dest
-2024-07-21,2024-07-21 09:08:46,2024-07-21 09:09:38,,KPDX,PDX,,,N824SY,ab415e,737-800,175,,,v2024.07.21-planes-readsb-prod-0,end,blank_callsign
-2024-07-21,2024-07-21 18:09:41,2024-07-21 23:02:58,SCX304,KMSP,MSP,KMSP,MSP,N856SY,abbf49,737-82R,149,0,no,v2024.07.21-planes-readsb-prod-0,,same_origin_dest
-2024-07-21,2024-07-21 23:06:00,2024-07-22 05:16:28,SCX1037,KMSP,MSP,KMSP,MSP,N843SY,ab8ca5,737-82R,149,0,no,v2024.07.21-planes-readsb-prod-0,,same_origin_dest
+2024-07-21,2024-07-21 09:08:46,2024-07-21 09:09:38,,KPDX,PDX,,,N824SY,ab415e,737-800,175,,,v2024.07.21-planes-readsb-prod-0,end nearest=TTD 13km 2975ft,blank_callsign

@@ -1,8 +1,8 @@
 day,tag,status,bytes,secs,tails_seen
-2024-07-15,v2024.07.15-planes-readsb-prod-0,read,2398566400,60.1,41
-2024-07-16,v2024.07.16-planes-readsb-prod-0,read,2372638720,61.1,36
-2024-07-17,v2024.07.17-planes-readsb-prod-0,read,2460057600,95.9,31
-2024-07-18,v2024.07.18-planes-readsb-prod-0,read,2579240960,10.7,40
-2024-07-19,v2024.07.19-planes-readsb-prod-0,read,2501283840,10.7,42
-2024-07-20,v2024.07.20-planes-readsb-prod-0,read,2304194560,10.4,40
-2024-07-21,v2024.07.21-planes-readsb-prod-0,read,2237276160,9.6,41
+2024-07-15,v2024.07.15-planes-readsb-prod-0,read,2398566400,11.1,41
+2024-07-16,v2024.07.16-planes-readsb-prod-0,read,2372638720,11.0,36
+2024-07-17,v2024.07.17-planes-readsb-prod-0,read,2460057600,11.5,31
+2024-07-18,v2024.07.18-planes-readsb-prod-0,read,2579240960,21.0,40
+2024-07-19,v2024.07.19-planes-readsb-prod-0,read,2501283840,20.6,42
+2024-07-20,v2024.07.20-planes-readsb-prod-0,read,2304194560,34.7,40
+2024-07-21,v2024.07.21-planes-readsb-prod-0,read,2237276160,30.7,41
