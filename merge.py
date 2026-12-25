@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sylegs
 
 src = sys.argv[1]
+range_lo = datetime.datetime.fromisoformat(sys.argv[2] + 'T00:00:00+00:00').timestamp() if len(sys.argv) > 2 else 0
 H = sylegs.HERE
 tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(H, 'ref', 'tails.csv'), encoding='utf-8'))}
 ap = {}
@@ -50,7 +51,9 @@ for l in kept:
            'distance_miles': dist, 't100_sched_route_month': ('yes' if (y, m, o, dd) in routes else 'no') if (o and dd) else '',
            'source': l['source'], 'gap_flag': l['gap_flag']}
     why = ''
-    if not l['callsign']:
+    if l['gap_flag'].startswith('start') and l['dep_ts'] - range_lo < 120:
+        why = 'airborne_at_range_start'
+    elif not l['callsign']:
         why = 'blank_callsign'
     elif not l['callsign'].startswith('SCX'):
         why = 'non_scx_callsign'

@@ -6,6 +6,7 @@ GAP_SPLIT_LOW = 1200      # s: a gap this long with either side below LOW_FT end
 GAP_SPLIT_ANY = 4 * 3600  # s: a gap this long always ends the leg
 LOW_FT = 10000
 MIDAIR_AGL = 4000         # first/last airborne point above this (ft above field) with no ground point = tracking gap
+SLOW_KT = 200            # kt: implied speed across a gap below this = it was on the ground in the gap
 GROUND_LINK = 900         # s: a ground point this close to takeoff/landing anchors the airport
 
 
@@ -74,8 +75,12 @@ class Segmenter:
             gap = ts - c['t1']
             if ground:
                 self._close((ts, lat, lon))
-            elif gap > GAP_SPLIT_ANY or (gap > GAP_SPLIT_LOW and (c['a1'] < LOW_FT or alt < LOW_FT)):
-                self._close(None)
+            elif gap > GAP_SPLIT_LOW:
+                kt = hav_km(c['lat1'], c['lon1'], lat, lon) / gap * 3600 / 1.852
+                # long gap: a new leg if either side is low, or the aircraft covered the gap far slower than
+                # cruise (it landed and turned unseen, e.g. an out-and-back outside coverage)
+                if gap > GAP_SPLIT_ANY or c['a1'] < LOW_FT or alt < LOW_FT or kt < SLOW_KT:
+                    self._close(None)
         if ground:
             self.last_ground = (ts, lat, lon)
             self.last_ts = ts
@@ -126,7 +131,8 @@ def leg_row(leg, icao, aps):
             if not ok:
                 ap = None
         if not ok:
-            flags.append(side)
+            nb = [x for x in aps.near(la, lo) if x[0] <= 100]
+            flags.append('%s nearest=%s %dkm %dft' % (side, nb[0][1][0], round(nb[0][0]), alt) if nb else '%s nearest=none %dft' % (side, alt))
         out[side] = ap
-    out['gap_flag'] = '+'.join(flags)
+    out['gap_flag'] = '; '.join(flags)
     return out
