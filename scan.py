@@ -9,7 +9,7 @@ import sylegs
 plan = json.load(open(sys.argv[1]))
 start = datetime.date.fromisoformat(sys.argv[2]); end = datetime.date.fromisoformat(sys.argv[3])
 outdir = sys.argv[4]; os.makedirs(outdir, exist_ok=True)
-tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(sylegs.HERE, 'ref', 'tails.csv'), encoding='utf-8'))}
+tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(sylegs.HERE, 'ref', os.environ.get('TAILS') or 'tails.csv'), encoding='utf-8'))}
 aps = sylegs.Airports()
 segs = {ic: sylegs.Segmenter() for ic in tails}
 pat = re.compile(r'trace_full_([0-9a-f]{6})\.json$')

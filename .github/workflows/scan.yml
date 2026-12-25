@@ -6,6 +6,7 @@ on:
       end: {description: 'last takeoff date YYYY-MM-DD', required: true, default: '2024-07-21'}
       chunks: {description: 'number of chunks', required: true, default: '1'}
       ranges: {description: 'optional explicit chunks a:b,c:d (replaces the split)', required: false, default: ''}
+      tails: {description: 'tail list in ref/ (tails.csv or tails_wide.csv)', required: false, default: 'tails.csv'}
       prior_run: {description: 'optional run id whose chunk artifacts are merged too', required: false, default: ''}
 permissions:
   contents: write
@@ -42,6 +43,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plan}
       - run: python -u scan.py plan.json ${{ matrix.start }} ${{ matrix.end }} out
+        env: {TAILS: '${{ inputs.tails }}'}
       - uses: actions/upload-artifact@v4
         with: {name: 'chunk-${{ matrix.id }}', path: out/}
   merge:
@@ -60,6 +62,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: 'chunk-*', path: art}
       - run: python -u merge.py art ${{ inputs.start }} ${{ inputs.end }}
+        env: {TAILS: '${{ inputs.tails }}'}
       - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com

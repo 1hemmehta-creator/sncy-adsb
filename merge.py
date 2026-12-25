@@ -7,13 +7,16 @@ import sylegs
 src = sys.argv[1]
 range_lo = datetime.datetime.fromisoformat(sys.argv[2] + 'T00:00:00+00:00').timestamp() if len(sys.argv) > 2 else 0
 H = sylegs.HERE
-tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(H, 'ref', 'tails.csv'), encoding='utf-8'))}
+tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(H, 'ref', os.environ.get('TAILS') or 'tails.csv'), encoding='utf-8'))}
 ap = {}
 for r in csv.DictReader(open(os.path.join(H, 'ref', 'airports_iata.csv'), encoding='utf-8')):
     ap.setdefault(r['iata'], (float(r['lat']), float(r['lon'])))
-routes = set()
-for r in csv.DictReader(open(os.path.join(H, 'ref', 't100_routes.csv'), encoding='utf-8')):
-    routes.add((int(r['year']), int(r['month']), r['origin'], r['dest']))
+routes = {'SY': set(), 'G4': set()}
+for k, fn in (('SY', 't100_routes.csv'), ('G4', 't100_routes_g4.csv')):
+    for r in csv.DictReader(open(os.path.join(H, 'ref', fn), encoding='utf-8')):
+        routes[k].add((int(r['year']), int(r['month']), r['origin'], r['dest']))
+PREFIX = {'SY': 'SCX', 'SY_CARGO': 'SCX', 'G4': 'AAY'}
+OUTNAME = {'SY': 'sun_country_flights', 'SY_CARGO': 'sun_country_cargo_flights', 'G4': 'allegiant_adsb_flights'}
 
 legs, days = [], []
 for fn in glob.glob(os.path.join(src, '**', 'legs.csv'), recursive=True):
@@ -35,10 +38,12 @@ for l in legs:
     kept.append(l)
 
 COLS = ['date_utc', 'dep_time_utc', 'arr_time_utc', 'callsign', 'origin_icao', 'origin_iata', 'dest_icao', 'dest_iata',
-        'tail', 'icao24', 'faa_model', 'max_seats', 'distance_miles', 't100_sched_route_month', 'source', 'gap_flag']
+        'tail', 'icao24', 'faa_model', 'max_seats', 'distance_miles', 't100_sched_route_month', 'source', 'gap_flag', 'service']
 bymonth, unres = collections.defaultdict(list), []
 for l in kept:
     t = tails[l['icao24']]
+    fl = t.get('fleet') or 'SY'
+    rt = routes['G4' if fl == 'G4' else 'SY']
     dep = sylegs.fmt(l['dep_ts'])
     o, dd = l['origin_iata'], l['dest_iata']
     dist = ''
@@ -48,31 +53,32 @@ for l in kept:
     row = {'date_utc': dep[:10], 'dep_time_utc': dep, 'arr_time_utc': sylegs.fmt(l['arr_ts']), 'callsign': l['callsign'],
            'origin_icao': l['origin_icao'], 'origin_iata': o, 'dest_icao': l['dest_icao'], 'dest_iata': dd,
            'tail': t['tail'], 'icao24': l['icao24'], 'faa_model': t['faa_model'], 'max_seats': t['max_seats'],
-           'distance_miles': dist, 't100_sched_route_month': ('yes' if (y, m, o, dd) in routes else 'no') if (o and dd) else '',
+           'distance_miles': dist, 't100_sched_route_month': ('yes' if (y, m, o, dd) in rt else 'no') if (o and dd) else '',
            'source': l['source'], 'gap_flag': l['gap_flag']}
+    row['service'] = 'cargo' if fl == 'SY_CARGO' else ('scheduled' if row['t100_sched_route_month'] == 'yes' else 'charter')
     why = ''
     if l['gap_flag'].startswith('start') and l['dep_ts'] - range_lo < 120:
         why = 'airborne_at_range_start'
     elif not l['callsign']:
         why = 'blank_callsign'
-    elif not l['callsign'].startswith('SCX'):
-        why = 'non_scx_callsign'
+    elif not l['callsign'].startswith(PREFIX[fl]):
+        why = 'callsign_not_' + PREFIX[fl]
     elif l['arr_ts'] - l['dep_ts'] < 180:
         why = 'under_3_min'
     elif o and o == dd:
         why = 'same_origin_dest'
     if why:
-        row['reason'] = why; unres.append(row)
+        row['reason'] = why; row['fleet'] = fl; unres.append(row)
     else:
-        bymonth[dep[:7]].append(row)
+        bymonth[(fl, dep[:7])].append(row)
 
 os.makedirs(os.path.join(H, 'data'), exist_ok=True)
-for mo, rows in sorted(bymonth.items()):
+for (fl, mo), rows in sorted(bymonth.items()):
     rows.sort(key=lambda r: (r['dep_time_utc'], r['tail']))
-    with open(os.path.join(H, 'data', 'sun_country_flights_%s.csv' % mo), 'w', newline='', encoding='utf-8') as f:
+    with open(os.path.join(H, 'data', '%s_%s.csv' % (OUTNAME[fl], mo)), 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(rows)
 with open(os.path.join(H, 'data', 'unresolved.csv'), 'w', newline='', encoding='utf-8') as f:
-    w = csv.DictWriter(f, COLS + ['reason']); w.writeheader(); w.writerows(sorted(unres, key=lambda r: r['dep_time_utc']))
+    w = csv.DictWriter(f, COLS + ['reason', 'fleet']); w.writeheader(); w.writerows(sorted(unres, key=lambda r: r['dep_time_utc']))
 days.sort(key=lambda r: r['day'])
 with open(os.path.join(H, 'data', 'run_log.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, ['day', 'tag', 'status', 'bytes', 'secs', 'tails_seen']); w.writeheader(); w.writerows(days)
@@ -87,10 +93,11 @@ if len(sys.argv) > 3:
         d0 += datetime.timedelta(days=1)
 summ = {'days_not_scanned': not_scanned, 'days_read': len(read), 'days_missing': [r['day'] for r in days if r['status'] == 'no_release'],
         'legs_raw': len(legs), 'overlap_dups_dropped': dups, 'flights': sum(len(v) for v in bymonth.values()),
+        'flights_by_fleet': dict(collections.Counter(k[0] for k, v in bymonth.items() for _ in v)),
         'unresolved': len(unres), 'unresolved_by_reason': dict(collections.Counter(r['reason'] for r in unres)),
         'gap_flagged_flights': sum(1 for v in bymonth.values() for r in v if r['gap_flag']),
         'mean_secs_per_day': round(sum(float(r['secs']) for r in read) / max(1, len(read)), 1),
         'mean_gb_per_day': round(sum(int(r['bytes']) for r in read) / max(1, len(read)) / 1e9, 2),
-        'flights_by_month': {k: len(v) for k, v in sorted(bymonth.items())}}
+        'flights_by_month': {'%s %s' % k: len(v) for k, v in sorted(bymonth.items())}}
 json.dump(summ, open(os.path.join(H, 'data', 'run_summary.json'), 'w'), indent=1)
 print(json.dumps({k: v for k, v in summ.items() if k != 'flights_by_month'}))
