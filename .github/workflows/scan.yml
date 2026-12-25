@@ -1,0 +1,63 @@
+name: scan
+on:
+  workflow_dispatch:
+    inputs:
+      start: {description: 'first takeoff date YYYY-MM-DD', required: true, default: '2024-07-15'}
+      end: {description: 'last takeoff date YYYY-MM-DD', required: true, default: '2024-07-21'}
+      chunks: {description: 'number of chunks', required: true, default: '1'}
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests
+      - run: python -u test_unit.py tests/trace_ab704b_20240715.json
+      - id: p
+        run: python -u plan.py ${{ inputs.start }} ${{ inputs.end }} ${{ inputs.chunks }}
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+      - uses: actions/upload-artifact@v4
+        with: {name: plan, path: plan.json}
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with: {name: plan}
+      - run: python -u scan.py plan.json ${{ matrix.start }} ${{ matrix.end }} out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'chunk-${{ matrix.id }}', path: out/}
+  merge:
+    needs: scan
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'chunk-*', path: art}
+      - run: python -u merge.py art
+      - run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add data
+          git commit -m "data: ${{ inputs.start }} to ${{ inputs.end }} (run ${{ github.run_id }})" || echo nothing to commit
+          git pull --rebase
+          git push
