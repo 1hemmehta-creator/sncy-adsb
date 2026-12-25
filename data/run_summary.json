@@ -1,20 +1,20 @@
 {
- "days_read": 7,
+ "days_read": 14,
  "days_missing": [],
- "legs_raw": 945,
- "overlap_dups_dropped": 11,
- "flights": 905,
- "unresolved": 29,
+ "legs_raw": 1518,
+ "overlap_dups_dropped": 9,
+ "flights": 1485,
+ "unresolved": 24,
  "unresolved_by_reason": {
-  "airborne_at_range_start": 19,
-  "blank_callsign": 7,
-  "same_origin_dest": 1,
-  "under_3_min": 2
+  "airborne_at_range_start": 5,
+  "under_3_min": 11,
+  "blank_callsign": 5,
+  "same_origin_dest": 3
  },
- "gap_flagged_flights": 151,
- "mean_secs_per_day": 20.1,
- "mean_gb_per_day": 2.41,
+ "gap_flagged_flights": 998,
+ "mean_secs_per_day": 16.4,
+ "mean_gb_per_day": 0.92,
  "flights_by_month": {
-  "2024-07": 905
+  "2023-03": 1485
  }
 }
