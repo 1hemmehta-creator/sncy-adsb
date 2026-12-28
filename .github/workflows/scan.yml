@@ -70,6 +70,9 @@ jobs:
           rows = []
           for fn in sorted(glob.glob('art/**/legs.csv', recursive=True)):
               rows += list(csv.DictReader(open(fn, encoding='utf-8')))
+          keep = {r['icao24'] for r in csv.DictReader(open('ref/tails.csv', encoding='utf-8'))} | {'ac196c', 'a97db4', 'a03548'}
+          n0 = len(rows); rows = [r for r in rows if r['icao24'] in keep or (r.get('callsign') or '').startswith('SCX')]
+          print('rows before filter', n0, 'kept (SCX callsign or SY passenger hex)', len(rows))
           days = []
           for fn in sorted(glob.glob('art/**/days.csv', recursive=True)):
               days += list(csv.DictReader(open(fn, encoding='utf-8')))
