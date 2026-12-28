@@ -185,7 +185,7 @@ lo = datetime.datetime.combine(start, datetime.time(), datetime.timezone.utc).ti
 hi = datetime.datetime.combine(end + datetime.timedelta(days=1), datetime.time(), datetime.timezone.utc).timestamp()
 src_by_day = {k: v['tag'] for k, v in plan['days'].items()}
 cols = ['icao24', 'callsign', 'dep_ts', 'arr_ts', 'points', 'origin_icao', 'origin_iata', 'dest_icao', 'dest_iata',
-        'gap_flag', 'source']
+        'gap_flag', 'source', 'lat0', 'lon0', 'alt0', 'lat1', 'lon1', 'alt1']
 with open(os.path.join(outdir, 'legs.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, cols); w.writeheader()
     for ic, sg in segs.items():
@@ -194,6 +194,7 @@ with open(os.path.join(outdir, 'legs.csv'), 'w', newline='', encoding='utf-8') a
             if not (lo <= leg['t0'] < hi):
                 continue
             r = sylegs.leg_row(leg, ic, aps)
+            r.update(lat0=round(leg['lat0'], 4), lon0=round(leg['lon0'], 4), alt0=leg['a0'], lat1=round(leg['lat1'], 4), lon1=round(leg['lon1'], 4), alt1=leg['a1'])
             s, e = r.pop('start'), r.pop('end')
             r['origin_iata'], r['origin_icao'] = (s[0], s[1]) if s else ('', '')
             r['dest_iata'], r['dest_icao'] = (e[0], e[1]) if e else ('', '')

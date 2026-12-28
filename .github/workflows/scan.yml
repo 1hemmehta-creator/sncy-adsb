@@ -63,20 +63,33 @@ jobs:
         with: {pattern: 'chunk-*', path: art, run-id: '${{ inputs.prior_run }}', github-token: '${{ secrets.GITHUB_TOKEN }}'}
       - uses: actions/download-artifact@v4
         with: {pattern: 'chunk-*', path: art}
-      - run: python -u merge.py art ${{ inputs.start }} ${{ inputs.end }}
-        env: {TAILS: '${{ inputs.tails }}'}
-      - if: ${{ inputs.commit != 'no' }}
-        run: |
+      - run: |
+          mkdir -p pos
+          python - <<'PY'
+          import csv, glob, gzip
+          rows = []
+          for fn in sorted(glob.glob('art/**/legs.csv', recursive=True)):
+              rows += list(csv.DictReader(open(fn, encoding='utf-8')))
+          days = []
+          for fn in sorted(glob.glob('art/**/days.csv', recursive=True)):
+              days += list(csv.DictReader(open(fn, encoding='utf-8')))
+          with gzip.open('pos/legs_pos_${{ inputs.start }}_${{ inputs.end }}.csv.gz', 'wt', newline='', encoding='utf-8') as f:
+              w = csv.DictWriter(f, list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+          with open('pos/days_${{ inputs.start }}_${{ inputs.end }}.csv', 'w', newline='', encoding='utf-8') as f:
+              w = csv.DictWriter(f, list(days[0].keys())); w.writeheader(); w.writerows(days)
+          print('legs', len(rows), 'days', len(days))
+          PY
+      - run: |
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com
-          cp -r data "$RUNNER_TEMP/data_out"
-          for i in 1 2 3; do
-            git fetch -q origin main
-            git reset -q --hard origin/main
-            rm -rf data && cp -r "$RUNNER_TEMP/data_out" data
-            git add -A data
-            git commit -q -m "data: ${{ inputs.start }} to ${{ inputs.end }} (run ${{ github.run_id }})" || { echo nothing to commit; exit 0; }
-            git push -q origin HEAD:main && exit 0
+          cp -r pos "$RUNNER_TEMP/pos_out"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin fill2-positions
+            git reset -q --hard origin/fill2-positions
+            mkdir -p pos && cp "$RUNNER_TEMP"/pos_out/* pos/
+            git add -A pos
+            git commit -q -m "pos: ${{ inputs.start }} to ${{ inputs.end }} (run ${{ github.run_id }})" || { echo nothing to commit; exit 0; }
+            git push -q origin HEAD:fill2-positions && exit 0
             sleep 20
           done
           exit 1
