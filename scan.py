@@ -1,7 +1,7 @@
 """Stream adsb.lol daily tars (never written to disk), keep the SY tails' traces, turn them into legs.
 usage: python scan.py plan.json START END outdir     (dates YYYY-MM-DD; legs kept if takeoff in [START, END])
 Reads one extra day after END so legs crossing midnight close properly."""
-import sys, os, io, re, csv, json, gzip, time, tarfile, datetime, traceback
+import sys, os, io, re, csv, json, gzip, zlib, time, tarfile, datetime, traceback
 import requests
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sylegs
@@ -150,12 +150,19 @@ def read_day(day):
                     mm = pat.search(m.name)
                     if mm and (WIDE or mm.group(1) in tails):
                         raw = tf.extractfile(m).read()
+                        if mm.group(1) not in tails:
+                            # byte prefilter: inflate only the first 64 KB and look for an SCX callsign there
+                            try:
+                                head = zlib.decompressobj(31).decompress(raw, 65536) if raw[:2] == b'\x1f\x8b' else raw[:65536]
+                            except zlib.error:
+                                head = raw[:65536]
+                            if b'"SCX' not in head:
+                                continue
                         try:
                             raw = gzip.decompress(raw)
                         except OSError:
                             pass
-                        if mm.group(1) in tails or b'"SCX' in raw:
-                            got[mm.group(1)] = json.loads(raw)
+                        got[mm.group(1)] = json.loads(raw)
             return got, cat.n
         except Exception:
             traceback.print_exc()
