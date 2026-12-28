@@ -45,7 +45,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {name: plan}
       - run: python -u scan.py plan.json ${{ matrix.start }} ${{ matrix.end }} out
-        env: {TAILS: '${{ inputs.tails }}', SKIP: '${{ inputs.skip }}'}
+        env: {TAILS: '${{ inputs.tails }}', SKIP: '${{ inputs.skip }}', WIDE_CS: 'yes'}
       - uses: actions/upload-artifact@v4
         with: {name: 'chunk-${{ matrix.id }}', path: out/}
   merge:

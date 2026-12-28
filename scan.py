@@ -11,7 +11,9 @@ start = datetime.date.fromisoformat(sys.argv[2]); end = datetime.date.fromisofor
 outdir = sys.argv[4]; os.makedirs(outdir, exist_ok=True)
 tails = {r['icao24']: r for r in csv.DictReader(open(os.path.join(sylegs.HERE, 'ref', os.environ.get('TAILS') or 'tails.csv'), encoding='utf-8'))}
 aps = sylegs.Airports()
-segs = {ic: sylegs.Segmenter() for ic in tails}
+import collections
+segs = collections.defaultdict(sylegs.Segmenter)
+WIDE = os.environ.get('WIDE_CS') == 'yes'
 pat = re.compile(r'trace_full_([0-9a-f]{6})\.json$')
 sess = requests.Session()
 sess.headers['User-Agent'] = 'sncy-adsb-actions'
@@ -146,13 +148,14 @@ def read_day(day):
             with tarfile.open(fileobj=io.BufferedReader(cat, 1 << 22), mode='r|', bufsize=1 << 20) as tf:
                 for m in tf:
                     mm = pat.search(m.name)
-                    if mm and mm.group(1) in tails:
+                    if mm and (WIDE or mm.group(1) in tails):
                         raw = tf.extractfile(m).read()
                         try:
                             raw = gzip.decompress(raw)
                         except OSError:
                             pass
-                        got[mm.group(1)] = json.loads(raw)
+                        if mm.group(1) in tails or b'"SCX' in raw:
+                            got[mm.group(1)] = json.loads(raw)
             return got, cat.n
         except Exception:
             traceback.print_exc()
@@ -185,7 +188,7 @@ lo = datetime.datetime.combine(start, datetime.time(), datetime.timezone.utc).ti
 hi = datetime.datetime.combine(end + datetime.timedelta(days=1), datetime.time(), datetime.timezone.utc).timestamp()
 src_by_day = {k: v['tag'] for k, v in plan['days'].items()}
 cols = ['icao24', 'callsign', 'dep_ts', 'arr_ts', 'points', 'origin_icao', 'origin_iata', 'dest_icao', 'dest_iata',
-        'gap_flag', 'source', 'lat0', 'lon0', 'alt0', 'lat1', 'lon1', 'alt1']
+        'gap_flag', 'source', 'lat0', 'lon0', 'alt0', 'lat1', 'lon1', 'alt1', 'kept_by']
 with open(os.path.join(outdir, 'legs.csv'), 'w', newline='', encoding='utf-8') as f:
     w = csv.DictWriter(f, cols); w.writeheader()
     for ic, sg in segs.items():
@@ -194,7 +197,7 @@ with open(os.path.join(outdir, 'legs.csv'), 'w', newline='', encoding='utf-8') a
             if not (lo <= leg['t0'] < hi):
                 continue
             r = sylegs.leg_row(leg, ic, aps)
-            r.update(lat0=round(leg['lat0'], 4), lon0=round(leg['lon0'], 4), alt0=leg['a0'], lat1=round(leg['lat1'], 4), lon1=round(leg['lon1'], 4), alt1=leg['a1'])
+            r.update(lat0=round(leg['lat0'], 4), lon0=round(leg['lon0'], 4), alt0=leg['a0'], lat1=round(leg['lat1'], 4), lon1=round(leg['lon1'], 4), alt1=leg['a1'], kept_by='tail' if ic in tails else 'callsign_SCX')
             s, e = r.pop('start'), r.pop('end')
             r['origin_iata'], r['origin_icao'] = (s[0], s[1]) if s else ('', '')
             r['dest_iata'], r['dest_icao'] = (e[0], e[1]) if e else ('', '')
