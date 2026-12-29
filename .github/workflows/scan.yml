@@ -10,6 +10,7 @@ on:
       skip: {description: 'range-skip acas+heatmap (yes/no)', required: false, default: 'no'}
       tails: {description: 'tail list in ref/ (tails.csv or tails_wide.csv)', required: false, default: 'tails.csv'}
       prior_run: {description: 'optional run id whose chunk artifacts are merged too', required: false, default: ''}
+      force: {description: 'optional day:tag,day:tag release override', required: false, default: ''}
 permissions:
   contents: write
 jobs:
@@ -26,7 +27,7 @@ jobs:
       - run: python -u test_unit.py tests/trace_ab704b_20240715.json
       - id: p
         run: python -u plan.py ${{ inputs.start }} ${{ inputs.end }} ${{ inputs.chunks }}
-        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}', RANGES: '${{ inputs.ranges }}'}
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}', RANGES: '${{ inputs.ranges }}', FORCE: '${{ inputs.force }}'}
       - uses: actions/upload-artifact@v4
         with: {name: plan, path: plan.json}
   scan:

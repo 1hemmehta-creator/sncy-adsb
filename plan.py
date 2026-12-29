@@ -51,6 +51,13 @@ while d <= end + datetime.timedelta(days=1):
                                'alts': [x['tag'] + ':%d' % x['size'] for x in c if x is not pick]}
     d += datetime.timedelta(days=1)
 
+# FORCE=day:tag,day:tag picks a named release for a day (a prod file with an outage window; 29 Dec 2026)
+for fx in (x for x in os.environ.get('FORCE', '').split(',') if x):
+    fd, ft = fx.split(':')
+    hit = [x for x in cands.get(fd, []) if x['tag'] == ft]
+    if hit:
+        days[fd] = {'tag': ft, 'repo': hit[0]['repo'], 'parts': hit[0]['parts'], 'size': hit[0]['size'], 'alts': ['forced']}
+    print('force', fd, ft, 'found' if hit else 'NOT FOUND')
 ndays = (end - start).days + 1
 chunks = []
 for i in range(nch):
